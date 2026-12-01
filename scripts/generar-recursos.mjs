@@ -152,7 +152,7 @@ async function main() {
     { archivo: 'inicio.png', rotulo: 'Innovación, analítica &amp; marketing', titulo: 'Datos que toda tu empresa puede usar.' },
     { archivo: 'portal-bi.png', rotulo: 'Portal BI', titulo: 'Power BI para toda la empresa.', acento: 'Una sola licencia.', lema: LEMA_OG },
     { archivo: 'social-metrics-bi.png', rotulo: 'Social Metrics BI', titulo: 'Tus redes sociales,', acento: 'en un solo tablero.' },
-    { archivo: 'tienda-ecommerce.png', rotulo: 'Tienda e-commerce', titulo: 'Tu tienda online, con código propio.', acento: 'Pago único.' },
+    { archivo: 'tienda-ecommerce.png', rotulo: 'Tienda e-commerce', titulo: 'Vende por WhatsApp como una tienda grande.', acento: 'US$ 70, pago único.' },
     { archivo: 'consultoria.png', rotulo: 'Consultoría de datos', titulo: 'Ordenamos tus datos', acento: 'para que puedas usarlos.' },
   ];
   for (const img of imagenes) {

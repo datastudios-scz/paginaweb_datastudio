@@ -15,7 +15,10 @@ import Lema from '../portal/Lema.astro';
 import Ventana from '../portal/Ventana.astro';
 import MaquetaPortal from '../portal/MaquetaPortal.astro';
 import MaquetaTablero from '../social/MaquetaTablero.astro';
-import Catalogo from '../tienda/Catalogo.astro';
+import Telefono from '../tienda/Telefono.astro';
+import tiendaMovil from '../../assets/tienda/rubro-eventos-movil.webp';
+import tiendaBarra from '../../assets/tienda/rubro-eventos-barra.webp';
+import '../../styles/dispositivos.css';
 import BarrasMarca from '../BarrasMarca.astro';
 import Flujo from '../consultoria/Flujo.astro';
 
@@ -52,15 +55,15 @@ const VITRINAS = [
     id: 'ecommerce',
     tema: 'salvia',
     nombre: 'Tienda e‑commerce',
-    pregunta: '¿Quieres vender en línea sin atarte a una mensualidad?',
-    frase: 'Una tienda online que es tuya: pagas una vez y los pedidos llegan a tu WhatsApp.',
+    pregunta: '¿Vendes por WhatsApp y quieres verte como una tienda grande?',
+    frase: 'Una tienda online con tu marca y un panel para atender cada pedido.',
     puntos: [
-      'Código fuente completo y guía de implementación paso a paso.',
-      'Personalizable con tu marca y adaptable a cualquier rubro.',
-      'Sin mensualidades: compras la tienda, no la alquilas.',
+      'Los pedidos te llegan a WhatsApp ya cotizados, con productos, cantidades y total.',
+      'Tablero, agenda, inventario, cobros y analítica en un solo panel.',
+      'Pagas una vez, te la dejamos funcionando y todo queda a tu nombre.',
     ],
     href: '/tienda-ecommerce/',
-    accion: 'Mira cómo sería tu tienda',
+    accion: 'Mira la tienda funcionando',
   },
   {
     id: 'consultoria',
@@ -126,7 +129,16 @@ const VITRINAS = [
             <MaquetaTablero variante="compacta" />
           </Ventana>
         )}
-        {v.id === 'ecommerce' && <Catalogo variante="compacta" />}
+        {v.id === 'ecommerce' && (
+          <Telefono
+            largo={tiendaMovil}
+            barra={tiendaBarra}
+            alt="La tienda de Bella Vista Eventos en un celular, hecha con la tienda e-commerce de Data Studio."
+            desliza={false}
+            clase="vitrina__tel"
+            tamanos="(max-width: 48rem) 60vw, 17rem"
+          />
+        )}
         {v.id === 'consultoria' && <Flujo variante="compacta" />}
       </div>
     </div>
@@ -210,6 +222,11 @@ const VITRINAS = [
 
   .vitrina__visual {
     min-width: 0;
+  }
+
+  /* La tienda real en un celular (el marco vive en dispositivos.css). */
+  .vitrina__visual :global(.vitrina__tel) {
+    margin-inline: auto;
   }
 
   /* Respaldo: con zoom o en pantallas muy angostas, el rótulo del botón se parte en vez de

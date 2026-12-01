@@ -1,96 +1,137 @@
 ---
 /**
- * Página de la Tienda e-commerce: código fuente + guía de implementación, pago único,
- * pedidos por WhatsApp. Solo afirma lo confirmado en docs/contenido.md (sin precios,
- * plazos, hosting ni pasarela de pagos). Lenguaje compartido de subpáginas: producto.css.
- * Mensaje: propiedad ("compras la tienda, no la alquilas") frente a las plataformas por
- * suscripción, sin nombrarlas ni citar sus montos. Esta página no lleva montos.
+ * Página de la Tienda e-commerce (ADR-024). Se arma como LA COTIZACIÓN que la tienda le manda a un
+ * negocio por WhatsApp: el héroe la imprime, cada ítem incluido es una sección con su demostración
+ * y el total cierra con el precio. Las imágenes son capturas de la aplicación funcionando: la tienda
+ * real de Bella Vista Eventos, tres diseños de ejemplo rotulados y el panel con datos de ejemplo.
+ * Precio confirmado y publicable (dueño, 30/11/2026): src/data/sitio.ts. Estilos: tienda.css.
  */
+import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
 import Migas from '../components/Migas.astro';
-import Catalogo from '../components/tienda/Catalogo.astro';
 import Preguntas, { type Pregunta } from '../components/Preguntas.astro';
-import { MENSAJES, CONTACTO, SITIO, enlaceWhatsApp } from '../data/sitio';
+import Telefono from '../components/tienda/Telefono.astro';
+import Navegador from '../components/tienda/Navegador.astro';
+import Cotizacion from '../components/tienda/Cotizacion.astro';
+import Rubros from '../components/tienda/Rubros.astro';
+import Flujo from '../components/tienda/Flujo.astro';
+import { MENSAJES, CONTACTO, SITIO, PRECIOS_TIENDA_USD, enlaceWhatsApp } from '../data/sitio';
+import { ITEMS } from '../data/tienda';
 import { faqPage, migas } from '../scripts/esquemas';
 import '../styles/producto.css';
+import '../styles/tienda.css';
 
+import heroeMovil from '../assets/tienda/rubro-eventos-movil.webp';
+import heroeBarra from '../assets/tienda/rubro-eventos-barra.webp';
+import panelTablero from '../assets/tienda/panel-tablero.webp';
+import panelDetalle from '../assets/tienda/panel-detalle.webp';
+import panelAgenda from '../assets/tienda/panel-agenda.webp';
+import panelInventario from '../assets/tienda/panel-inventario.webp';
+import panelStock from '../assets/tienda/panel-stock.webp';
+import panelComprobante from '../assets/tienda/panel-comprobante.webp';
+import panelAnalitica from '../assets/tienda/panel-analitica.webp';
+import panelMarca from '../assets/tienda/panel-personalizacion.webp';
+
+const P = PRECIOS_TIENDA_USD;
+const PRIMER_ANIO = P.codigoEImplementacion + 12 * P.servidorMensual;
 const URL_PAGINA = `${SITIO.url}/tienda-ecommerce/`;
 const comprar = enlaceWhatsApp(MENSAJES.ecommerce);
 const correo = `mailto:${CONTACTO.email}?subject=${encodeURIComponent('Tienda e-commerce')}`;
 
-const DESCRIPCION =
-  'Tienda online personalizable con código fuente completo, guía de implementación paso a paso y pedidos por WhatsApp. Pago único, sin mensualidades.';
+const DESCRIPCION = `Tienda online con tu marca, pedidos que te llegan cotizados por WhatsApp y un panel con pedidos, agenda, inventario, cobros y analítica. US$ ${P.codigoEImplementacion} el código y la implementación, pago único, y todo a tu nombre.`;
+
+/** Las demostraciones del panel: capturas con datos de ejemplo. */
+const PANEL: Record<string, { a: ImageMetadata; altA: string; b?: ImageMetadata; altB?: string }> = {
+  tablero: {
+    a: panelTablero,
+    altA: 'El tablero de pedidos: columnas Nuevo, Cotizado, Confirmado, En preparación y Entregado, con pedidos de ejemplo.',
+    b: panelDetalle,
+    altB: 'Un pedido abierto: su etapa, el cliente, lo que pidió, cuándo y lo cobrado.',
+  },
+  agenda: {
+    a: panelAgenda,
+    altA: 'La agenda de la semana con pedidos de ejemplo en su día y hora.',
+  },
+  inventario: {
+    a: panelInventario,
+    altA: 'El inventario de alquiler: cuántas unidades quedan libres cada día, con un día donde faltan.',
+    b: panelStock,
+    altB: 'El stock de lo que se vende: en pedidos, libre, mínimo, valor y estado de cada producto.',
+  },
+  cobros: {
+    a: panelComprobante,
+    altA: 'Un comprobante con el logo de la tienda: el detalle del pedido, el total, lo pagado y el saldo.',
+  },
+  analitica: {
+    a: panelAnalitica,
+    altA: 'La analítica: visitas, pedidos, vendido, cobrado y lo que conviene mirar.',
+  },
+  marca: {
+    a: panelMarca,
+    altA: 'La personalización de la tienda, con la vista previa en un celular.',
+  },
+};
+
+const IMPLEMENTACION = [
+  { titulo: 'Nos escribes', texto: 'Por WhatsApp. Vemos tu rubro, tu marca y cómo vendes hoy.' },
+  { titulo: 'Creamos tus cuentas', texto: 'Tu cuenta de Google (tus datos) y tu cuenta de Render (el servidor), a tu nombre.' },
+  { titulo: 'La dejamos funcionando', texto: 'Con tu logo, tus colores y tu número de WhatsApp.' },
+  { titulo: 'Cargas tu catálogo y vendes', texto: 'Producto por producto o desde un Excel, cuando quieras.' },
+];
 
 const PREGUNTAS: Pregunta[] = [
   {
-    pregunta: '¿Tiene mensualidades o suscripción?',
-    respuesta:
-      '<p>No. Es un pago único: compras el código y la guía una sola vez, sin mensualidades ni suscripciones. La tienda es 100 % tuya.</p>',
+    pregunta: '¿Qué pago, exactamente?',
+    respuesta: `<p><strong>US$ ${P.codigoEImplementacion}, una sola vez:</strong> el código de la tienda y la implementación. Después, el único gasto fijo es el servidor en Render, <strong>US$ ${P.servidorMensual} al mes</strong>, que pagas tú directo a Render. A nosotros no nos pagas mensualidad ni comisión por venta.</p>`,
   },
   {
-    pregunta: '¿Cuánto cuesta?',
+    pregunta: '¿Qué queda a mi nombre?',
     respuesta:
-      '<p>El precio no se publica: escríbenos por WhatsApp y te lo contamos. Es un pago único, sin mensualidades.</p>',
+      '<p>Todo: la cuenta de Google donde viven tu catálogo y tus pedidos, la cuenta de Render donde corre la tienda, y el código. Si un día dejamos de trabajar juntos, la tienda sigue siendo tuya y sigue funcionando.</p>',
   },
   {
-    pregunta: '¿Qué incluye la compra?',
+    pregunta: '¿Mis clientes pagan en línea?',
     respuesta:
-      '<p>El <strong>código fuente completo</strong> de la tienda y una <strong>guía de implementación paso a paso</strong> para ponerla en marcha. La tienda viene integrada con WhatsApp para recibir los pedidos.</p><p>La compra y la implementación son remotas, así que funciona igual desde cualquier país.</p>',
-  },
-  {
-    pregunta: '¿Y si no sé cómo ponerla en marcha?',
-    respuesta:
-      '<p>Para eso está la guía de implementación: te lleva paso a paso, de principio a fin, hasta dejar tu tienda funcionando con tu catálogo.</p>',
+      '<p>No hay pasarela de pago. El pedido te llega por WhatsApp ya cotizado y cobras como ya cobras: QR, transferencia o efectivo. En el panel anotas cada cobro con su fecha y su medio, y ves qué falta cobrar.</p>',
   },
   {
     pregunta: '¿Sirve para mi rubro?',
     respuesta:
-      '<p>Sí. Es adaptable a cualquier rubro: organizas el catálogo con tus productos y la personalizas con tu marca. Si quieres contarnos tu caso antes de comprar, escríbenos por WhatsApp.</p>',
+      '<p>Sirve para lo que se vende, para lo que se alquila y vuelve (con lo libre de cada fecha) y para los servicios con turno (con su duración y tu agenda). La adaptas con tu marca, tus categorías y las preguntas que le haces al cliente al pedir.</p>',
   },
   {
-    pregunta: '¿Cómo me llegan los pedidos?',
+    pregunta: '¿Necesito saber programar?',
     respuesta:
-      '<p>Por WhatsApp. Tus clientes recorren tu catálogo y te envían el pedido con el botón de WhatsApp de la tienda.</p>',
+      '<p>No. El catálogo, los colores, la portada, el menú y las preguntas del pedido se cambian desde el panel, viendo la tienda mientras la cambias. Los productos los cargas uno por uno o desde un Excel.</p>',
   },
   {
-    pregunta: '¿Puedo personalizarla?',
+    pregunta: '¿Puedo usar mi propio dominio?',
+    respuesta: '<p>Sí. La tienda puede usar tu dominio; el dominio se compra aparte.</p>',
+  },
+  {
+    pregunta: '¿Funciona desde mi país?',
     respuesta:
-      '<p>Sí, completamente. Como recibes el código fuente completo, puedes adaptarla a tu marca, a tu rubro y a tu forma de vender.</p>',
+      '<p>Sí. Todo se hace a distancia: la tienda corre en Render, tus datos están en tu Google y la moneda la eliges tú.</p>',
   },
 ];
 
-const INCLUYE = [
-  {
-    icono: 'codigo',
-    titulo: 'Código fuente completo',
-    texto: 'Toda la tienda, no un acceso a una plataforma. La modificas, la adaptas a tu rubro y la personalizas con tu marca.',
-  },
-  {
-    icono: 'guia',
-    titulo: 'Guía de implementación paso a paso',
-    texto: 'Te lleva de principio a fin en la puesta en marcha, para que dejes tu tienda funcionando con tu catálogo.',
-  },
-  {
-    icono: 'whatsapp',
-    titulo: 'Integración con WhatsApp',
-    texto: 'Tus clientes eligen en tu catálogo y te envían el pedido directo a tu WhatsApp.',
-  },
-] as const;
-
-const PASOS = [
-  { titulo: 'Escríbenos por WhatsApp', texto: 'Con el botón de esta página. Te contamos cómo es la compra y resolvemos tus dudas.' },
-  { titulo: 'Recibes el código y la guía', texto: 'El código fuente completo y la guía de implementación paso a paso. Pagas una sola vez.' },
-  { titulo: 'Implementas tu tienda con la guía', texto: 'La pones en marcha y la personalizas con tu marca y tu catálogo, siguiendo la guía.' },
-  { titulo: 'Recibes pedidos por WhatsApp', texto: 'Tus clientes eligen en tu catálogo y el pedido te llega por WhatsApp.' },
-];
+const CONTRATO = [
+  'THESIS: la página es la cotización que la tienda le manda a un negocio por WhatsApp; cada ítem incluido es una sección con su demostración y el total cierra. Rechaza la página SaaS de captura, grilla de funciones y tabla de precios.',
+  'OWN-WORLD: la marca Data Studio (abismo, petróleo, verde, salvia; Poppins, DM Mono para cifras) con el papel del comprobante: renglones con puntos guía, cortes punteados, borde dentado; capturas reales en marcos de celular y navegador.',
+  'STORY: el visitante ve la tienda real funcionando, entiende que por US$ 70 se lleva tienda y sistema a su nombre, recorre lo incluido y escribe por WhatsApp.',
+  'FIRST VIEWPORT: a la izquierda titular, bajada, «Quiero mi tienda» y el precio; a la derecha el celular con Bella Vista desplazándose y la cotización imprimiéndose encima hasta el total.',
+  'FORM: superficie dentro del mundo establecido, candidato 4 de 7 («la cotización»); semilla 9e35f1cc.',
+  'FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md',
+].join('\n');
 ---
 
 <Base
-  titulo="Tienda e-commerce con código fuente y pago único | Data Studio"
+  titulo={`Tienda online + gestión de ventas por US$ ${P.codigoEImplementacion} | Data Studio`}
   descripcion={DESCRIPCION}
   imagen="/og/tienda-ecommerce.png"
-  imagenAlt="Tienda e-commerce de Data Studio: código fuente propio, guía de implementación y pago único"
+  imagenAlt="Tienda e-commerce de Data Studio: tienda online, pedidos por WhatsApp y panel de gestión"
+  contrato={CONTRATO}
   datosEstructurados={[
     migas([
       { nombre: 'Inicio', url: `${SITIO.url}/` },
@@ -100,332 +141,257 @@ const PASOS = [
     {
       '@type': 'Service',
       '@id': `${URL_PAGINA}#servicio`,
-      name: 'Tienda e-commerce con código fuente',
-      serviceType: 'Tienda online con código fuente y guía de implementación',
-      description:
-        'Código fuente completo de una tienda online personalizable, con guía de implementación paso a paso, integración con WhatsApp para recibir pedidos y pago único, sin mensualidades.',
+      name: 'Tienda e-commerce con sistema de gestión',
+      serviceType: 'Tienda online con pedidos por WhatsApp y panel de gestión',
+      description: DESCRIPCION,
       provider: { '@id': `${SITIO.url}/#organizacion` },
       areaServed: 'Worldwide',
       url: URL_PAGINA,
+      offers: {
+        '@type': 'Offer',
+        price: String(P.codigoEImplementacion),
+        priceCurrency: 'USD',
+        description: 'Código fuente e implementación, pago único. El servidor (Render) lo paga el cliente aparte.',
+        url: URL_PAGINA,
+      },
     },
   ]}
 >
-  <!-- ═════════ HÉROE: el argumento a la izquierda, la tienda a la derecha ═════════ -->
-  <section class="prod-heroe" data-tema="oscuro" aria-labelledby="te-titulo">
+  <!-- ═════════ HÉROE: la tienda real y la cotización que se imprime ═════════ -->
+  <section class="tn-heroe" data-tema="oscuro" aria-labelledby="te-titulo">
     <div class="contenedor">
       <Migas actual="Tienda e‑commerce" solucion="ecommerce" />
 
-      <div class="prod-heroe__rejilla">
-        <div class="prod-heroe__texto">
-          <h1 id="te-titulo" class="prod-heroe__titulo">
-            Tu tienda online con código propio. <span class="prod-acento">Pagas una vez y es tuya.</span>
+      <div class="tn-heroe__rejilla">
+        <div class="tn-heroe__texto">
+          <h1 id="te-titulo" class="tn-heroe__titulo">
+            Vende por WhatsApp como una tienda grande. <span class="prod-acento">Y lleva todo el negocio en un panel.</span>
           </h1>
-          <p class="prod-heroe__bajada">
-            Vende con una imagen moderna, organiza tu catálogo y ofrece una mejor experiencia a tus clientes.
-            Recibes el código fuente completo y una guía paso a paso. Los pedidos te llegan directo a WhatsApp y no
-            pagas mensualidades.
+          <p class="tn-heroe__bajada">
+            Tu catálogo con tu marca, pedidos que te llegan cotizados y un panel con tablero, agenda, inventario, cobros
+            y analítica. Te la dejamos funcionando y todo queda a tu nombre.
           </p>
           <div class="acciones">
-            <a class="boton boton--primario" href={comprar} target="_blank" rel="noopener noreferrer">
+            <a class="boton boton--primario" href={comprar} data-tn-wa={MENSAJES.ecommerce} target="_blank" rel="noopener noreferrer">
               <Icono nombre="whatsapp" />
-              <span>Comprar código + guía</span>
+              <span>Quiero mi tienda</span>
             </a>
-            <a class="boton boton--secundario" href="#incluye">Qué incluye</a>
+            <a class="boton boton--secundario" href="#pedidos">Ver cómo vende</a>
           </div>
-          <ul class="prod-sellos" role="list">
-            <li><Icono nombre="check" />Código fuente completo</li>
-            <li><Icono nombre="check" />Sin mensualidades</li>
-            <li><Icono nombre="check" />Pedidos por WhatsApp</li>
-          </ul>
+          <p class="tn-heroe__precio">
+            <b class="dato">US$&nbsp;{P.codigoEImplementacion}</b>
+            <span>código + implementación, pago único</span>
+            <span>Aparte, el servidor: US$&nbsp;{P.servidorMensual} al mes en tu cuenta de Render.</span>
+          </p>
+          <p class="tn-heroe__prueba">
+            <Icono nombre="check" />
+            <span>Ya vende con ella <b>Bella Vista Eventos</b>, alquiler de mobiliario.</span>
+          </p>
         </div>
 
-        <div class="te-heroe__visual">
-          <Catalogo variante="completa" />
+        <div class="tn-heroe__escena" data-tn-escena data-movimiento-propio>
+          <Telefono
+            largo={heroeMovil}
+            barra={heroeBarra}
+            alt="La tienda de Bella Vista Eventos en un celular: banner, categorías y una promoción."
+            carga="eager"
+            prioridad
+            clase="tn-heroe__tel"
+            tamanos="(max-width: 48rem) 46vw, 17.5rem"
+          />
+          <div class="tn-heroe__ticket">
+            <Cotizacion />
+          </div>
+          <button type="button" class="tn-pausa tn-heroe__pausa" data-tn-pausa aria-pressed="false">
+            <Icono nombre="pausa" class="tn-pausa__ico tn-pausa__ico--pausa" />
+            <Icono nombre="reproducir" class="tn-pausa__ico tn-pausa__ico--seguir" />
+            <span>Pausar movimiento</span>
+          </button>
         </div>
       </div>
-
-      <nav class="prod-indice" aria-label="En esta página">
-        <span class="prod-indice__rotulo">En esta página</span>
-        <a href="#incluye">Qué incluye</a>
-        <a href="#conviene">Por qué conviene</a>
-        <a href="#como-funciona">Cómo funciona</a>
-        <a href="#preguntas">Preguntas</a>
-      </nav>
     </div>
   </section>
 
-  <!-- ═════════ QUÉ INCLUYE: se lee como el resumen de una compra ═════════ -->
-  <section class="seccion prod-seccion" id="incluye" data-tema="claro" aria-labelledby="incluye-titulo">
-    <div class="contenedor prod-par prod-par--inicio">
-      <header class="prod-cabecera">
-        <h2 id="incluye-titulo" class="titulo-seccion">Compras la tienda. No la alquilas.</h2>
+  <!-- ═════════ LA COTIZACIÓN, RENGLÓN POR RENGLÓN ═════════ -->
+  <section class="seccion tn-detalle" id="cotizacion" data-tema="claro" aria-labelledby="cot-titulo">
+    <div class="contenedor tn-detalle__rejilla">
+      <aside class="tn-rail" aria-label="Tu cotización">
+        <div class="tn-rail__ticket">
+          <p class="tn-rail__titulo">Tu cotización</p>
+          <ol class="tn-rail__lista" role="list">
+            {
+              ITEMS.map((it) => (
+                <li>
+                  <a href={`#${it.id}`} data-rail={it.id}>
+                    <span class="dato">1×</span>
+                    <span>{it.corto}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="tn-rail__total">
+            <span>Total</span>
+            <b class="dato">US$&nbsp;{P.codigoEImplementacion}</b>
+          </p>
+          <p class="tn-rail__nota">Pago único. Servidor aparte: US$&nbsp;{P.servidorMensual} al mes, a tu nombre.</p>
+          <a class="boton boton--primario tn-rail__boton" href={comprar} data-tn-wa={MENSAJES.ecommerce} target="_blank" rel="noopener noreferrer">
+            <Icono nombre="whatsapp" />
+            <span>Quiero mi tienda</span>
+          </a>
+        </div>
+      </aside>
+
+      <div class="tn-detalle__items">
+        <header class="tn-detalle__cab">
+          <h2 id="cot-titulo" class="titulo-seccion">Todo lo que entra en la cotización.</h2>
+          <p class="entrada">
+            Diez cosas, y cada una funcionando: las imágenes son de la aplicación real. El panel se ve con datos de ejemplo.
+          </p>
+        </header>
+
+        {
+          ITEMS.map((it, i) => {
+            const demo = PANEL[it.id];
+            return (
+              <section id={it.id} class:list={['tn-item', { 'tn-item--lazo': i > 1 }]} aria-labelledby={`${it.id}-t`}>
+                <header class="tn-item__cab">
+                  <span class="tn-item__cant dato">1×</span>
+                  <h3 id={`${it.id}-t`} class="tn-item__titulo">{it.titulo}</h3>
+                  <span class="tn-item__guia" aria-hidden="true" />
+                  <span class="tn-item__incl">incluido</span>
+                </header>
+                <p class="tn-item__texto">{it.texto}</p>
+                {it.puntos.length > 0 && (
+                  <ul class="tn-item__puntos" role="list">
+                    {it.puntos.map((p) => (
+                      <li>
+                        <Icono nombre="check" />
+                        <span>{p}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {it.id === 'tienda' && (
+                  <div class="tn-item__demo">
+                    <Rubros />
+                  </div>
+                )}
+
+                {it.id === 'pedidos' && (
+                  <div class="tn-item__demo">
+                    <Flujo />
+                  </div>
+                )}
+
+                {demo && (
+                  <div class="tn-item__demo">
+                    {demo.b ? (
+                      <div class="tn-par">
+                        <Navegador captura={demo.a} alt={demo.altA} url="tu-tienda · panel" />
+                        <Navegador
+                          captura={demo.b}
+                          alt={demo.altB ?? ''}
+                          url="tu-tienda · panel"
+                          clase="tn-par__b"
+                          tamanos="(max-width: 48rem) 70vw, 28rem"
+                        />
+                      </div>
+                    ) : (
+                      <Navegador captura={demo.a} alt={demo.altA} url="tu-tienda · panel" />
+                    )}
+                    <p class="tn-rotulo">El panel real, con datos de ejemplo.</p>
+                  </div>
+                )}
+
+                {it.id === 'implementacion' && (
+                  <div class="tn-item__demo">
+                    <ol class="tn-pasos" role="list">
+                      {IMPLEMENTACION.map((p) => (
+                        <li>
+                          <b>{p.titulo}</b>
+                          <span>{p.texto}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+              </section>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ EL TOTAL ═════════ -->
+  <section class="seccion tn-total" id="total" data-tema="oscuro" aria-labelledby="total-titulo">
+    <div class="contenedor tn-total__rejilla">
+      <div class="tn-total__texto">
+        <h2 id="total-titulo" class="tn-total__titulo">
+          Todo esto, una sola vez: <span class="prod-acento">US$&nbsp;{P.codigoEImplementacion}.</span>
+        </h2>
         <p class="entrada">
-          Pagas una vez y te llevas el código fuente completo y la guía para ponerla en marcha. Sin mensualidades:
-          la tienda es 100&nbsp;% tuya y la adaptas a lo que vendes.
+          Pagas el código y la implementación una vez. Después, el único gasto fijo es el servidor, que pagas directo a
+          Render y queda a tu nombre. Sin comisión por venta y sin mensualidad para nosotros.
         </p>
-      </header>
-
-      <div class="te-compra">
-        <h3 class="te-compra__titulo">Tu compra</h3>
-        <ul class="prod-lista prod-lista--grande te-compra__lista" role="list">
-          {INCLUYE.map((item) => (
-            <li>
-              <Icono nombre={item.icono} />
-              <span class="te-compra__item">
-                <strong>{item.titulo}</strong>
-                <span>{item.texto}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-        <dl class="te-compra__total">
-          <div>
-            <dt>Forma de pago</dt>
-            <dd>Pago único</dd>
-          </div>
-          <div>
-            <dt>Mensualidades</dt>
-            <dd class="dato">0</dd>
-          </div>
-          <div>
-            <dt>Dueño del código</dt>
-            <dd>Tú</dd>
-          </div>
-        </dl>
-        <a class="boton boton--primario te-compra__boton" href={comprar} target="_blank" rel="noopener noreferrer">
-          <Icono nombre="whatsapp" />
-          <span>Comprar código + guía</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═════════ POR QUÉ CONVIENE: comparación honesta ═════════ -->
-  <section class="seccion prod-seccion" id="conviene" data-tema="blanco" aria-labelledby="conviene-titulo">
-    <div class="contenedor">
-      <header class="prod-cabecera">
-        <h2 id="conviene-titulo" class="titulo-seccion">Una tienda que no te cobra todos los meses.</h2>
-        <p class="entrada">
-          Las plataformas por suscripción cobran mientras tu tienda siga abierta. Con tu propio código pagas una
-          vez, y la tienda, su diseño y sus pedidos quedan en tus manos.
-        </p>
-      </header>
-
-      <div class="prod-antes-despues">
-        <div class="prod-ad prod-ad--antes">
-          <h3>Plataforma con mensualidad</h3>
-          <ul role="list">
-            <li><Icono nombre="cerrar" /><span>Pagas cada mes, mientras sigas vendiendo.</span></li>
-            <li><Icono nombre="cerrar" /><span>La tienda vive en la plataforma: el código no es tuyo.</span></li>
-            <li><Icono nombre="cerrar" /><span>Te adaptas a lo que la plataforma permite.</span></li>
-            <li><Icono nombre="cerrar" /><span>Es una suscripción más en tus gastos fijos.</span></li>
-          </ul>
+        <div class="acciones">
+          <a class="boton boton--primario tn-enviar" href={comprar} data-tn-wa={MENSAJES.ecommerce} target="_blank" rel="noopener noreferrer">
+            <Icono nombre="whatsapp" />
+            <span>Enviar por WhatsApp</span>
+          </a>
         </div>
-        <div class="prod-ad prod-ad--despues">
-          <h3>Tu propio código, pago único</h3>
-          <ul role="list">
-            <li><Icono nombre="check" /><span>Pagas una sola vez. Sin mensualidades ni suscripciones.</span></li>
-            <li><Icono nombre="check" /><span>El código fuente completo es tuyo: la tienda es 100&nbsp;% tuya.</span></li>
-            <li><Icono nombre="check" /><span>La personalizas con tu marca y la adaptas a cualquier rubro.</span></li>
-            <li><Icono nombre="check" /><span>Los pedidos te llegan directo a tu WhatsApp.</span></li>
-          </ul>
-        </div>
+        <p class="tn-total__aparte">¿Prefieres el correo? <a href={correo}>{CONTACTO.email}</a></p>
       </div>
 
-      <p class="te-nota te-nota--escena">
-        <Icono nombre="whatsapp" />
-        <span>
-          Así vendes: un cliente elige en tu catálogo, toca el botón y el pedido te llega a WhatsApp. Sin mensualidad
-          de por medio.
-        </span>
-      </p>
-    </div>
-  </section>
-
-  <!-- ═════════ CÓMO FUNCIONA: la secuencia importa, por eso va numerada ═════════ -->
-  <section class="seccion prod-seccion" id="como-funciona" data-tema="claro" aria-labelledby="como-titulo">
-    <div class="contenedor">
-      <header class="prod-cabecera">
-        <h2 id="como-titulo" class="titulo-seccion">De la primera conversación a tu primer pedido.</h2>
-        <p class="entrada">Cuatro pasos, y los cuatro se hacen a distancia.</p>
-      </header>
-
-      <ol class="prod-pasos" role="list">
-        {PASOS.map((p, i) => (
-          <li>
-            <p class="prod-pasos__marca dato">{String(i + 1).padStart(2, '0')}</p>
-            <h3>{p.titulo}</h3>
-            <p>{p.texto}</p>
-          </li>
-        ))}
-      </ol>
-
-      <p class="te-nota">
-        <Icono nombre="globo" />
-        <span>La compra y la implementación son remotas: funciona igual desde cualquier país.</span>
-      </p>
+      <div class="tn-total__papel">
+        <div class="tn-total__ticket" role="group" aria-label="Resumen de la cotización">
+          <p class="tn-total__linea"><span>Subtotal: {ITEMS.length} ítems</span><span>incluidos</span></p>
+          <p class="tn-total__linea"><span>Comisión por venta</span><span class="dato">US$&nbsp;0</span></p>
+          <p class="tn-total__linea"><span>Mensualidad para Data Studio</span><span class="dato">US$&nbsp;0</span></p>
+          <p class="tn-total__gran">
+            <span>Total</span>
+            <b class="dato">US$&nbsp;{P.codigoEImplementacion}</b>
+            <small>pago único</small>
+          </p>
+          <p class="tn-total__linea">
+            <span>Aparte: servidor en Render, a tu nombre</span>
+            <span class="dato">US$&nbsp;{P.servidorMensual}/mes</span>
+          </p>
+          <p class="tn-total__anio">
+            Tu primer año completo, con el servidor: <b class="dato">US$&nbsp;{PRIMER_ANIO}</b>.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
   <Preguntas id="preguntas" titulo="Lo que suelen preguntarnos" preguntas={PREGUNTAS} tema="salvia" />
 
   <!-- ═════════ CIERRE ═════════ -->
-  <section class="seccion te-cierre" id="contacto" data-tema="oscuro" aria-labelledby="cierre-titulo">
+  <section class="seccion tn-cierre" id="contacto" data-tema="oscuro" aria-labelledby="cierre-titulo">
     <div class="contenedor">
       <h2 id="cierre-titulo" class="prod-cierre__titulo">
-        ¿Qué esperas para tener tu propia tienda? <span class="prod-acento">Tu marca, tu código.</span>
+        Tu tienda, tus pedidos y tus datos. <span class="prod-acento">A tu nombre.</span>
       </h2>
       <p class="prod-cierre__texto">
-        Escríbenos por WhatsApp y te contamos cómo es la compra. Pagas una sola vez y recibes el código fuente
-        completo con la guía de implementación, estés donde estés.
+        Escríbenos y la armamos con tu marca. US$&nbsp;{P.codigoEImplementacion}, una sola vez, estés donde estés.
       </p>
       <div class="acciones">
-        <a class="boton boton--primario" href={comprar} target="_blank" rel="noopener noreferrer">
+        <a class="boton boton--primario" href={comprar} data-tn-wa={MENSAJES.ecommerce} target="_blank" rel="noopener noreferrer">
           <Icono nombre="whatsapp" />
-          <span>Comprar código + guía</span>
+          <span>Quiero mi tienda</span>
         </a>
         <a class="boton boton--secundario" href={correo}>
           <Icono nombre="correo" />
           <span>Escríbenos un correo</span>
         </a>
       </div>
-      <div class="prod-recuerdo">
-        <div>
-          <p class="prod-recuerdo__tit">Lo que pagas</p>
-          <p class="prod-recuerdo__txt"><b>Una sola vez.</b> Sin mensualidades ni suscripciones.</p>
-        </div>
-        <div>
-          <p class="prod-recuerdo__tit">Lo que te llevas</p>
-          <p class="prod-recuerdo__txt">El código fuente completo y la guía paso a paso. <b>La tienda es tuya.</b></p>
-        </div>
-        <div>
-          <p class="prod-recuerdo__tit">Cómo te llegan los pedidos</p>
-          <p class="prod-recuerdo__txt">Tus clientes eligen en tu catálogo y <b>el pedido llega a tu WhatsApp</b>.</p>
-        </div>
-      </div>
     </div>
   </section>
 </Base>
 
-<style>
-  /* ── Héroe ─────────────────────────────────────────────────────────── */
-  .te-heroe__visual {
-    min-width: 0;
-  }
-
-  /* Objetivo táctil de 44 px (producto.css deja 40 px) */
-  .prod-indice a {
-    min-height: 2.75rem;
-  }
-
-  /* ── Resumen de compra: una sola elevación (sombra), radio 16 px ──── */
-  .te-compra {
-    display: grid;
-    min-width: 0;
-    padding: var(--space-6);
-    border-radius: var(--radio-lg);
-    background: var(--superficie);
-    box-shadow: var(--sombra-tarjeta);
-  }
-
-  .te-compra__titulo {
-    font-size: var(--text-lg);
-    font-weight: var(--peso-semi);
-    letter-spacing: -0.015em;
-    color: var(--texto);
-  }
-
-  .te-compra__lista {
-    margin-top: var(--space-3);
-  }
-
-  .te-compra__item {
-    display: grid;
-    gap: var(--space-1);
-    min-width: 0;
-  }
-
-  .te-compra__item span {
-    font-size: var(--text-sm);
-    line-height: 1.6;
-  }
-
-  /* Totales como en un ticket: regla punteada y valores alineados a la derecha */
-  .te-compra__total {
-    display: grid;
-    gap: var(--space-2);
-    margin: var(--space-2) 0 0;
-    padding-top: var(--space-4);
-    border-top: 1px dashed var(--linea-fuerte);
-  }
-
-  .te-compra__total div {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-1) var(--space-4);
-  }
-
-  .te-compra__total dt {
-    font-size: var(--text-sm);
-    color: var(--texto-2);
-  }
-
-  .te-compra__total dd {
-    margin: 0;
-    font-weight: var(--peso-semi);
-    color: var(--texto);
-  }
-
-  .te-compra__total dd.dato {
-    font-size: var(--text-md);
-    font-weight: var(--peso-medio);
-  }
-
-  .te-compra__boton {
-    width: 100%;
-    margin-top: var(--space-5);
-  }
-
-  /* ── Nota de trabajo remoto ────────────────────────────────────────── */
-  .te-nota {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-3);
-    max-width: 40rem;
-    margin-top: var(--space-6);
-    font-size: var(--text-sm);
-    color: var(--texto-2);
-  }
-
-  .te-nota :global(svg) {
-    width: 1.25rem;
-    height: 1.25rem;
-    flex: none;
-    color: var(--acento);
-  }
-
-  /* La escena del pedido cierra la comparación: un paso más visible que la nota de remoto */
-  .te-nota--escena {
-    margin-top: var(--space-7);
-    font-size: var(--text-md);
-    color: var(--texto);
-  }
-
-  .te-nota--escena :global(svg) {
-    margin-top: 0.15em;
-  }
-
-  /* ── Cierre: la misma luz del héroe, desde abajo ───────────────────── */
-  .te-cierre {
-    background:
-      var(--fondo);
-  }
-
-  @media (max-width: 30rem) {
-    .te-compra {
-      padding: var(--space-5);
-    }
-  }
-</style>
+<script>
+  import '../scripts/tienda';
+</script>

@@ -1,0 +1,1300 @@
+/*
+ * /tienda-ecommerce/: la página es LA COTIZACIÓN que la tienda le manda a un negocio por WhatsApp.
+ * Motivo del mundo: el papel del comprobante (renglones con puntos guía, cortes punteados entre
+ * ítems, borde dentado) sobre la marca de Data Studio. Prefijo `tn-`. Colores y medidas, de
+ * tokens.css; cada sección declara data-tema. Sin estilos en línea (CSP).
+ *
+ * Movimiento: lo que se mueve solo (capturas que se desplazan, rubros y pasos que avanzan) corre
+ * solo a la vista (.tn-en-vista), se detiene con el botón de pausa (:root[data-tn-quieto]) y no
+ * existe con movimiento reducido. Esas piezas llevan data-movimiento-propio (global.css).
+ */
+
+@import './dispositivos.css';
+
+/* ═══════════ Héroe ═══════════ */
+.tn-heroe {
+  padding-block: var(--space-6) var(--space-9);
+  background:
+    radial-gradient(60rem 30rem at 85% 10%, rgb(3 122 112 / 0.28), transparent 60%),
+    linear-gradient(180deg, var(--fondo) 0%, #022b3a 100%);
+  color: var(--texto);
+  overflow: hidden;
+}
+
+.tn-heroe__rejilla {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+  margin-top: var(--space-6);
+}
+
+.tn-heroe__texto {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+/* Tope de 54 px: con más, el titular ocupaba seis líneas y bajaba el precio fuera de la
+   primera pantalla en una laptop. */
+.tn-heroe__titulo {
+  font-size: clamp(2.125rem, 1.3rem + 2.5vw, 3.375rem);
+  font-weight: var(--peso-semi);
+  line-height: 1.04;
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.tn-heroe__bajada {
+  max-width: 36rem;
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  color: var(--texto-2);
+}
+
+.tn-heroe__precio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--linea-fuerte);
+  max-width: 36rem;
+}
+
+.tn-heroe__precio b {
+  font-size: var(--text-2xl);
+  color: var(--acento);
+}
+
+.tn-heroe__precio span {
+  font-size: var(--text-sm);
+  color: var(--texto-2);
+}
+
+.tn-heroe__precio span + span {
+  flex-basis: 100%;
+  color: var(--texto-3);
+}
+
+.tn-heroe__prueba {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--texto-2);
+}
+
+.tn-heroe__prueba svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  color: var(--acento);
+}
+
+.tn-heroe__prueba b {
+  color: var(--texto);
+  font-weight: var(--peso-semi);
+}
+
+/* La escena: el celular con la tienda real y, encima, la cotización que se imprime. */
+.tn-heroe__escena {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: start;
+  min-width: 0;
+}
+
+.tn-heroe__tel {
+  --tel-w: 100%;
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  max-width: 17.5rem;
+  z-index: 1;
+}
+
+.tn-heroe__ticket {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  margin: 0 0 -1.5rem -2.25rem;
+  z-index: 2;
+  rotate: -2.5deg;
+  filter: drop-shadow(0 22px 26px rgb(0 0 0 / 0.45));
+}
+
+.tn-heroe__pausa {
+  position: absolute;
+  left: 0;
+  bottom: -2.5rem;
+}
+
+/* ═══════════ La cotización (papel de comprobante) ═══════════ */
+.tn-cot {
+  --borde: 0.6rem;
+  display: grid;
+  gap: 0.15rem;
+  padding: 1.1rem 1.15rem calc(1rem + var(--borde));
+  background: var(--color-blanco);
+  color: var(--color-abismo);
+  font-size: clamp(0.62rem, 0.5rem + 0.55vw, 0.8rem);
+  line-height: 1.45;
+  /* Borde dentado abajo, como un comprobante cortado. */
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--borde)) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--borde) * 2) var(--borde) repeat-x;
+}
+
+.tn-cot__titulo {
+  font-family: var(--font-datos);
+  font-size: 1.05em;
+  font-weight: var(--peso-medio);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tn-cot__para {
+  margin-bottom: 0.45rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px dashed rgb(0 23 32 / 0.3);
+  color: var(--color-tinta-suave);
+}
+
+.tn-cot__para span {
+  color: var(--color-abismo);
+  font-weight: var(--peso-semi);
+}
+
+.tn-cot__lineas {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tn-cot__linea {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.tn-cot__cant {
+  color: var(--color-verde-oscuro);
+}
+
+.tn-cot__nombre {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+/* Puntos guía entre el renglón y su precio. */
+.tn-cot__nombre::after {
+  content: '';
+  flex: 1 1 0.5rem;
+  min-width: 0.5rem;
+  border-bottom: 1.5px dotted rgb(0 23 32 / 0.3);
+}
+
+.tn-cot__incl {
+  font-family: var(--font-datos);
+  font-size: 0.9em;
+  color: var(--color-tinta-suave);
+}
+
+.tn-cot__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 2px solid var(--color-abismo);
+  font-weight: var(--peso-semi);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.tn-cot__total b {
+  font-size: 1.9em;
+  letter-spacing: -0.02em;
+  color: var(--color-abismo);
+}
+
+.tn-cot__nota {
+  color: var(--color-tinta-suave);
+  font-size: 0.92em;
+  text-wrap: pretty;
+}
+
+/* El momento de la página: la cotización sale y se imprime renglón por renglón. */
+@media (prefers-reduced-motion: no-preference) {
+  .tn-cot {
+    animation: tn-sale 1.1s var(--ease-out) 0.2s both;
+  }
+
+  .tn-cot__linea,
+  .tn-cot__total,
+  .tn-cot__nota {
+    animation: tn-imprime 0.45s var(--ease-out) both;
+  }
+
+  .tn-cot__linea:nth-child(1) { animation-delay: 0.5s; }
+  .tn-cot__linea:nth-child(2) { animation-delay: 0.62s; }
+  .tn-cot__linea:nth-child(3) { animation-delay: 0.74s; }
+  .tn-cot__linea:nth-child(4) { animation-delay: 0.86s; }
+  .tn-cot__linea:nth-child(5) { animation-delay: 0.98s; }
+  .tn-cot__linea:nth-child(6) { animation-delay: 1.1s; }
+  .tn-cot__linea:nth-child(7) { animation-delay: 1.22s; }
+  .tn-cot__linea:nth-child(8) { animation-delay: 1.34s; }
+  .tn-cot__linea:nth-child(9) { animation-delay: 1.46s; }
+  .tn-cot__linea:nth-child(10) { animation-delay: 1.58s; }
+
+  .tn-cot__total {
+    animation-name: tn-sella;
+    animation-duration: 0.6s;
+    animation-delay: 1.85s;
+  }
+
+  .tn-cot__nota {
+    animation-delay: 2.1s;
+  }
+}
+
+@keyframes tn-sale {
+  from { clip-path: inset(0 0 100% 0); translate: 0 -1.25rem; }
+  to { clip-path: inset(0 0 -2rem 0); translate: 0 0; }
+}
+
+@keyframes tn-imprime {
+  from { opacity: 0; translate: -0.4rem 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes tn-sella {
+  0% { opacity: 0; scale: 1.25; }
+  60% { opacity: 1; scale: 0.97; }
+  100% { opacity: 1; scale: 1; }
+}
+
+/* ═══════════ La cotización, renglón por renglón ═══════════ */
+.tn-detalle__rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-7);
+}
+
+/* Los hijos de una grilla no se achican por debajo de su contenido si no se les dice: las
+   pestañas de rubros (una fila que se desplaza) ensanchaban la página en el celular. */
+.tn-detalle__items,
+.tn-rubros > *,
+.tn-flujo > *,
+.tn-heroe__texto,
+.tn-total__rejilla > * {
+  min-width: 0;
+}
+
+.tn-detalle__cab {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 44rem;
+  padding-bottom: var(--space-6);
+}
+
+/* Índice lateral: la cotización en chico, marca el ítem que se está leyendo. */
+.tn-rail {
+  display: none;
+}
+
+.tn-rail__ticket {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-radius: var(--radio-lg);
+  background: var(--superficie);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.tn-rail__titulo {
+  font-family: var(--font-datos);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+
+.tn-rail__lista {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tn-rail__lista a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: baseline;
+  padding: 0.32rem 0;
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  color: var(--texto-2);
+  text-decoration: none;
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.tn-rail__lista a:hover {
+  color: var(--texto);
+}
+
+.tn-rail__lista a .dato {
+  color: var(--texto-3);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.tn-rail__lista a[aria-current='true'] {
+  color: var(--texto);
+  font-weight: var(--peso-semi);
+}
+
+.tn-rail__lista a[aria-current='true'] .dato {
+  color: var(--acento);
+}
+
+.tn-rail__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--texto);
+  font-weight: var(--peso-semi);
+}
+
+.tn-rail__total b {
+  font-size: var(--text-xl);
+}
+
+.tn-rail__nota {
+  font-size: var(--text-xs);
+  color: var(--texto-2);
+}
+
+.tn-rail__boton {
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+/* Cada ítem: un renglón de la cotización, separado del siguiente por un corte punteado. */
+.tn-item {
+  padding-block: var(--space-8);
+  border-top: 1px dashed var(--linea-fuerte);
+  scroll-margin-top: calc(var(--alto-encabezado) + 1rem);
+}
+
+.tn-item:first-of-type {
+  border-top: 0;
+  padding-top: var(--space-6);
+}
+
+.tn-item--lazo {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 44rem;
+}
+
+/* El renglón: cantidad, título, puntos guía y «incluido». En grilla: el título crece hasta su
+   ancho natural y los puntos toman lo que sobra; si el título no entra en una línea, se parte
+   en su columna y «incluido» sigue en el primer renglón, nunca solo abajo. */
+.tn-item__cab {
+  display: grid;
+  grid-template-columns: auto minmax(0, max-content) minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: var(--space-3);
+}
+
+.tn-item__cant {
+  font-size: var(--text-lg);
+  color: var(--acento);
+}
+
+.tn-item__titulo {
+  min-width: 0;
+  font-size: var(--text-2xl);
+  font-weight: var(--peso-semi);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-titulo);
+  text-wrap: balance;
+}
+
+.tn-item__guia {
+  align-self: center;
+  min-width: 0;
+  border-bottom: 2px dotted var(--linea-fuerte);
+}
+
+.tn-item__incl {
+  font-family: var(--font-datos);
+  font-size: var(--text-sm);
+  color: var(--texto-2);
+}
+
+.tn-item__texto {
+  max-width: 42rem;
+  margin-top: var(--space-4);
+  font-size: var(--text-md);
+  line-height: 1.65;
+  color: var(--texto-2);
+}
+
+.tn-item__puntos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tn-item__puntos li,
+.tn-rubros__puntos li {
+  display: flex;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--texto);
+}
+
+.tn-item__puntos svg,
+.tn-rubros__puntos svg {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.15rem;
+  flex: none;
+  color: var(--acento);
+}
+
+.tn-item__demo {
+  margin-top: var(--space-6);
+  min-width: 0;
+}
+
+.tn-rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-family: var(--font-datos);
+  font-size: var(--text-xs);
+  color: var(--texto-2);
+}
+
+.tn-rotulo::before {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--acento);
+}
+
+/* Dos capturas encimadas: la del fondo entera, la de adelante corrida y más chica. */
+.tn-par {
+  position: relative;
+  display: grid;
+}
+
+.tn-par__b {
+  width: 62%;
+  margin: -24% 0 0 auto;
+  z-index: 1;
+}
+
+/* Implementación: la secuencia importa, por eso va numerada. */
+/* Cuatro pasos: una columna, dos o cuatro; nunca tres y uno suelto abajo. */
+.tn-pasos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+@media (min-width: 36rem) {
+  .tn-pasos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Sin align-content, el paso más corto repartía su sobrante entre renglones y su título
+   quedaba más abajo que el de al lado. */
+.tn-pasos li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--texto);
+  counter-increment: paso;
+}
+
+.tn-pasos li::before {
+  content: counter(paso, decimal-leading-zero);
+  font-family: var(--font-datos);
+  font-size: var(--text-sm);
+  color: var(--acento);
+}
+
+.tn-pasos b {
+  font-size: var(--text-md);
+  font-weight: var(--peso-semi);
+  line-height: 1.3;
+}
+
+.tn-pasos span {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--texto-2);
+}
+
+/* ═══════════ Rubros: la misma tienda, otro negocio ═══════════ */
+.tn-rubros {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.tn-rubros__cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* Los cuatro rubros siempre a la vista: en el celular, en dos filas; desde la tableta, en una. */
+.tn-rubros__tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+@media (min-width: 40rem) {
+  .tn-rubros__tabs {
+    display: flex;
+    flex: 0 1 auto;
+  }
+}
+
+.tn-rubros__tab {
+  position: relative;
+  display: grid;
+  gap: 0.1rem;
+  flex: none;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem 0.7rem;
+  border: 0;
+  border-radius: var(--radio-md);
+  background: transparent;
+  color: var(--texto-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+}
+
+.tn-rubros__tab:hover {
+  color: var(--texto);
+}
+
+.tn-rubros__tab[aria-selected='true'] {
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+.tn-rubros__tab-nombre {
+  font-size: var(--text-base);
+  font-weight: var(--peso-semi);
+}
+
+.tn-rubros__tab-tipo {
+  font-family: var(--font-datos);
+  font-size: 0.68rem;
+  color: var(--texto-2);
+}
+
+.tn-rubros__progreso {
+  position: absolute;
+  inset: auto 1rem 0.3rem;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: transparent;
+}
+
+.tn-rubros__tab[aria-selected='true'] .tn-rubros__progreso {
+  background: var(--linea);
+}
+
+.tn-rubros__progreso i,
+.tn-flujo__barra i {
+  display: block;
+  height: 100%;
+  background: var(--acento);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@keyframes tn-progreso {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tn-corre .tn-rubros__tab[aria-selected='true'] .tn-rubros__progreso i {
+    animation: tn-progreso 9s linear both;
+    animation-play-state: paused;
+  }
+
+  .tn-en-vista.tn-corre .tn-rubros__tab[aria-selected='true'] .tn-rubros__progreso i {
+    animation-play-state: running;
+  }
+
+  .tn-rubros:is(:hover, :focus-within) .tn-rubros__progreso i,
+  :root[data-tn-quieto] .tn-rubros__progreso i {
+    animation-play-state: paused !important;
+  }
+}
+
+/* Con un rubro elegido a mano, deja de rotar: la barra queda llena. */
+.tn-rubros[data-elegido] .tn-rubros__tab[aria-selected='true'] .tn-rubros__progreso i {
+  animation: none;
+  transform: scaleX(1);
+}
+
+.tn-rubros__paneles {
+  display: grid;
+}
+
+.tn-rubros__panel {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-3) var(--ease-out),
+    visibility 0s linear var(--dur-3);
+}
+
+.tn-rubros__panel.es-activo {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+
+.tn-rubros__escena {
+  position: relative;
+  display: grid;
+  padding-bottom: 2.5rem;
+}
+
+.tn-rubros__nav {
+  width: 86%;
+}
+
+.tn-rubros__tel {
+  --tel-w: 30%;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  min-width: 7.5rem;
+  padding: 0.35rem;
+  border-radius: 1.6rem;
+}
+
+.tn-rubros__tel .tn-tel__pantalla {
+  border-radius: 1.3rem;
+}
+
+.tn-rubros__texto {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 40rem;
+}
+
+.tn-rubros__marca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  font-size: var(--text-lg);
+}
+
+.tn-rubros__frase {
+  color: var(--texto-2);
+  line-height: 1.6;
+}
+
+.tn-rubros__puntos {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tn-sello {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.6rem;
+  padding: 0 0.65rem;
+  border-radius: var(--radio-pill);
+  box-shadow: inset 0 0 0 1px var(--linea-fuerte);
+  font-family: var(--font-datos);
+  font-size: 0.7rem;
+  color: var(--texto-2);
+  white-space: nowrap;
+}
+
+.tn-sello--real {
+  background: var(--color-verde);
+  box-shadow: none;
+  color: var(--color-blanco);
+}
+
+/* ═══════════ Cómo vende: el recorrido de un pedido ═══════════ */
+.tn-flujo {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.tn-flujo__pasos {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tn-flujo__paso {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.9rem 1rem 1rem;
+  border: 0;
+  border-radius: var(--radio-md);
+  background: transparent;
+  color: var(--texto-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+}
+
+.tn-flujo__paso:hover {
+  color: var(--texto);
+}
+
+.tn-flujo__paso[aria-pressed='true'] {
+  background: var(--superficie);
+  color: var(--texto);
+  box-shadow: 0 14px 30px -22px rgb(0 23 32 / 0.5);
+}
+
+.tn-flujo__paso b {
+  font-size: var(--text-md);
+  font-weight: var(--peso-semi);
+}
+
+.tn-flujo__paso span:not(.tn-flujo__barra) {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.tn-flujo__barra {
+  display: block;
+  height: 2px;
+  margin-bottom: 0.45rem;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--linea);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tn-flujo .tn-flujo__paso[aria-pressed='true'] .tn-flujo__barra i {
+    animation: tn-progreso 5.5s linear both;
+    animation-play-state: paused;
+  }
+
+  .tn-flujo li:last-child .tn-flujo__paso[aria-pressed='true'] .tn-flujo__barra i {
+    animation-duration: 9s;
+  }
+
+  .tn-en-vista.tn-flujo .tn-flujo__paso[aria-pressed='true'] .tn-flujo__barra i {
+    animation-play-state: running;
+  }
+
+  .tn-flujo:is(:hover, :focus-within) .tn-flujo__barra i,
+  :root[data-tn-quieto] .tn-flujo__barra i {
+    animation-play-state: paused !important;
+  }
+}
+
+.tn-flujo[data-elegido] .tn-flujo__paso[aria-pressed='true'] .tn-flujo__barra i {
+  animation: none;
+  transform: scaleX(1);
+}
+
+.tn-flujo__lado {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+}
+
+.tn-flujo__tel {
+  --tel-w: 17rem;
+}
+
+.tn-flujo__vista {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-3) var(--ease-out), visibility 0s linear var(--dur-3);
+}
+
+.tn-flujo__vista.es-activa {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+
+.tn-flujo__rotulo {
+  max-width: 17rem;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  text-align: center;
+  color: var(--texto-2);
+}
+
+/* El chat del negocio: el pedido llega armado. */
+.tn-chat {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: #ece6dc;
+  font-size: 4.1cqw;
+  line-height: 1.38;
+  color: #111b21;
+}
+
+.tn-chat__cabeza {
+  display: flex;
+  align-items: center;
+  gap: 2.5cqw;
+  padding: 9cqw 3cqw 3cqw;
+  background: var(--color-abismo);
+  color: var(--color-blanco);
+}
+
+.tn-chat__cabeza svg {
+  width: 5.5cqw;
+  height: 5.5cqw;
+}
+
+.tn-chat__avatar {
+  display: grid;
+  place-items: center;
+  width: 9cqw;
+  height: 9cqw;
+  border-radius: 50%;
+  background: var(--color-verde);
+  font-size: 3.4cqw;
+  font-weight: var(--peso-semi);
+}
+
+.tn-chat__quien {
+  display: grid;
+  line-height: 1.2;
+}
+
+.tn-chat__quien small {
+  font-size: 3cqw;
+  color: var(--color-salvia);
+}
+
+.tn-chat__hilo {
+  display: grid;
+  align-content: start;
+  gap: 2.5cqw;
+  padding: 4cqw 3cqw;
+  overflow: hidden;
+}
+
+.tn-chat__dia {
+  justify-self: center;
+  padding: 0.6cqw 2.5cqw;
+  border-radius: 2cqw;
+  background: rgb(255 255 255 / 0.85);
+  font-size: 3cqw;
+  color: #54656f;
+}
+
+.tn-chat__escribe {
+  display: flex;
+  gap: 1.2cqw;
+  justify-self: start;
+  padding: 3cqw 3.5cqw;
+  border-radius: 3cqw;
+  background: var(--color-blanco);
+}
+
+.tn-chat__escribe i {
+  width: 1.8cqw;
+  height: 1.8cqw;
+  border-radius: 50%;
+  background: #8696a0;
+}
+
+.tn-chat__globo {
+  justify-self: start;
+  max-width: 92%;
+  padding: 2.6cqw 3cqw 2cqw;
+  border-radius: 0 3cqw 3cqw 3cqw;
+  background: var(--color-blanco);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.12);
+}
+
+.tn-chat__l {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.tn-chat__regla {
+  margin-top: 1.2cqw;
+  padding-top: 1.2cqw;
+  border-top: 1px dashed rgb(17 27 33 / 0.3);
+  font-weight: var(--peso-semi);
+}
+
+.tn-chat__total {
+  margin-top: 1.2cqw;
+  padding-top: 1.2cqw;
+  border-top: 1px dashed rgb(17 27 33 / 0.3);
+}
+
+.tn-chat__pie {
+  display: flex;
+  justify-content: space-between;
+  gap: 2cqw;
+  margin-top: 1cqw;
+  font-size: 3.2cqw;
+  color: #54656f;
+}
+
+.tn-chat__pie-barra {
+  margin: 0 2.5cqw 2.5cqw;
+  padding: 2.6cqw 4cqw;
+  border-radius: var(--radio-pill);
+  background: var(--color-blanco);
+  font-size: 3.4cqw;
+  color: #54656f;
+}
+
+/* Sin movimiento, el chat ya muestra el mensaje entero. Con movimiento, llega al abrirse. */
+.tn-chat__escribe {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tn-chat__escribe {
+    display: flex;
+  }
+
+  .tn-chat.es-activa .tn-chat__escribe {
+    animation: tn-escribe 1.4s var(--ease-out) both;
+  }
+
+  .tn-chat.es-activa .tn-chat__escribe i {
+    animation: tn-punto 0.9s var(--ease-in-out) infinite;
+  }
+
+  .tn-chat.es-activa .tn-chat__escribe i:nth-child(2) { animation-delay: 0.15s; }
+  .tn-chat.es-activa .tn-chat__escribe i:nth-child(3) { animation-delay: 0.3s; }
+
+  .tn-chat__globo {
+    opacity: 0;
+  }
+
+  .tn-chat.es-activa .tn-chat__globo {
+    animation: tn-llega 0.55s var(--ease-out) 1.35s both;
+  }
+
+  .tn-chat.es-activa .tn-chat__l {
+    animation: tn-imprime 0.4s var(--ease-out) both;
+  }
+
+  .tn-chat.es-activa .tn-chat__l:nth-child(1) { animation-delay: 1.5s; }
+  .tn-chat.es-activa .tn-chat__l:nth-child(2) { animation-delay: 1.65s; }
+  .tn-chat.es-activa .tn-chat__l:nth-child(3) { animation-delay: 1.8s; }
+  .tn-chat.es-activa .tn-chat__l:nth-child(4) { animation-delay: 1.95s; }
+  .tn-chat.es-activa .tn-chat__l:nth-child(5) { animation-delay: 2.1s; }
+  .tn-chat.es-activa .tn-chat__l:nth-child(6) { animation-delay: 2.3s; }
+  .tn-chat.es-activa .tn-chat__l:nth-child(7) { animation-delay: 2.45s; }
+  .tn-chat.es-activa .tn-chat__l:nth-child(8) { animation-delay: 2.6s; }
+  .tn-chat.es-activa .tn-chat__l:nth-child(9) { animation-delay: 2.85s; }
+  .tn-chat.es-activa .tn-chat__l:nth-child(10) { animation-delay: 3s; }
+}
+
+@keyframes tn-escribe {
+  0% { opacity: 0; translate: 0 0.5rem; }
+  20%, 80% { opacity: 1; translate: 0 0; }
+  100% { opacity: 0; height: 0; padding-block: 0; }
+}
+
+@keyframes tn-punto {
+  0%, 100% { translate: 0 0; opacity: 0.5; }
+  50% { translate: 0 -1cqw; opacity: 1; }
+}
+
+@keyframes tn-llega {
+  from { opacity: 0; translate: 0 1rem; scale: 0.96; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+/* ═══════════ El total ═══════════ */
+.tn-total__rejilla {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.tn-total__texto {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.tn-total__titulo {
+  font-size: var(--text-3xl);
+  font-weight: var(--peso-semi);
+  line-height: 1.08;
+  letter-spacing: var(--tracking-titulo);
+  text-wrap: balance;
+}
+
+.tn-total__ticket {
+  --borde: 0.7rem;
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-6) calc(var(--space-6) + var(--borde));
+  background: var(--color-blanco);
+  color: var(--color-abismo);
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--borde)) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--borde) * 2) var(--borde) repeat-x;
+}
+
+.tn-total__papel {
+  filter: drop-shadow(0 28px 32px rgb(0 0 0 / 0.5));
+  rotate: 1.5deg;
+}
+
+.tn-total__linea {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-tinta-suave);
+}
+
+.tn-total__linea span:first-child {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.tn-total__linea span:first-child::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1.5px dotted rgb(0 23 32 / 0.3);
+}
+
+.tn-total__linea .dato {
+  color: var(--color-abismo);
+}
+
+.tn-total__gran {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0 var(--space-4);
+  margin-block: var(--space-3);
+  padding-block: var(--space-4);
+  border-block: 2px solid var(--color-abismo);
+}
+
+.tn-total__gran span {
+  font-weight: var(--peso-semi);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.tn-total__gran b {
+  justify-self: end;
+  font-size: var(--text-display);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-abismo);
+}
+
+.tn-total__gran small {
+  grid-column: 2;
+  justify-self: end;
+  font-size: var(--text-sm);
+  color: var(--color-tinta-suave);
+}
+
+.tn-total__anio {
+  margin-top: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px dashed rgb(0 23 32 / 0.3);
+  font-size: var(--text-sm);
+  color: var(--color-tinta-suave);
+}
+
+.tn-total__anio b {
+  color: var(--color-abismo);
+}
+
+.tn-enviar {
+  min-height: 3.5rem;
+  padding-inline: var(--space-6);
+  font-size: var(--text-md);
+}
+
+.tn-total__aparte {
+  font-size: var(--text-sm);
+  color: var(--texto-2);
+}
+
+.tn-total__aparte a {
+  color: var(--acento);
+}
+
+/* ═══════════ Cierre ═══════════ */
+.tn-cierre {
+  text-align: left;
+}
+
+/* ═══════════ Anchos ═══════════ */
+@media (min-width: 48rem) {
+  .tn-flujo {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-8);
+  }
+
+  .tn-total__rejilla {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: var(--space-9);
+  }
+}
+
+@media (min-width: 64rem) {
+  .tn-heroe__rejilla {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+
+  .tn-pasos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .tn-detalle__rejilla {
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+    gap: var(--space-9);
+  }
+
+  .tn-rail {
+    display: block;
+  }
+
+  .tn-rail__ticket {
+    position: sticky;
+    top: calc(var(--alto-encabezado) + 1.5rem);
+  }
+
+  .tn-detalle__cab {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  /* En el celular la cotización gana ancho para que cada renglón entre en una línea. */
+  .tn-heroe__escena {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+    margin-bottom: var(--space-6);
+  }
+
+  .tn-heroe__ticket {
+    margin: 0 0 -1rem -1.6rem;
+  }
+
+  .tn-heroe__ticket .tn-cot {
+    padding-inline: 0.75rem;
+  }
+
+  .tn-heroe__ticket .tn-cot__linea {
+    gap: 0.35rem;
+  }
+
+  .tn-heroe__ticket .tn-cot__nombre {
+    gap: 0.2rem;
+  }
+
+  .tn-heroe__ticket .tn-cot__nombre::after {
+    flex-basis: 0.2rem;
+    min-width: 0.2rem;
+  }
+
+  .tn-heroe__pausa {
+    bottom: -3.25rem;
+  }
+
+  .tn-rubros__nav {
+    width: 100%;
+  }
+
+  .tn-rubros__tel {
+    --tel-w: 36%;
+    bottom: -1rem;
+    right: -0.25rem;
+  }
+
+  .tn-rubros__escena {
+    padding-bottom: 4.5rem;
+  }
+
+  .tn-par__b {
+    width: 74%;
+    margin-top: -16%;
+  }
+
+  .tn-flujo__lado {
+    order: -1;
+  }
+
+  .tn-flujo__tel {
+    --tel-w: min(16rem, 70vw);
+  }
+
+  .tn-total__papel {
+    rotate: 0deg;
+  }
+}

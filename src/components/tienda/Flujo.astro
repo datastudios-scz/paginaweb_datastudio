@@ -1,0 +1,111 @@
+---
+/**
+ * CÓMO VENDE: el recorrido de un pedido en el celular del cliente, con las pantallas reales de
+ * la tienda de Bella Vista Eventos, hasta el mensaje que le llega al negocio por WhatsApp.
+ * Los pasos avanzan solos (cada barra se llena y pasa al siguiente) y se eligen con un toque.
+ * El mensaje usa el formato real que arma la tienda (capturado de la aplicación).
+ */
+import { Picture } from 'astro:assets';
+import Icono from '../Icono.astro';
+import { MENSAJE_PEDIDO as M } from '../../data/tienda';
+import detalle from '../../assets/tienda/flujo-detalle.webp';
+import carrito from '../../assets/tienda/flujo-carrito.webp';
+import datos from '../../assets/tienda/flujo-datos.webp';
+
+const PASOS = [
+  {
+    titulo: 'Elige en tu catálogo',
+    texto: 'Fotos, precio y la ficha de cada producto, con tu marca.',
+    img: detalle,
+    alt: 'La ficha de un producto en la tienda de Bella Vista Eventos, con el botón Agregar al carrito.',
+  },
+  {
+    titulo: 'Arma su pedido',
+    texto: 'Cambia cantidades y ve el total al instante.',
+    img: carrito,
+    alt: 'El carrito con dos productos y el total estimado.',
+  },
+  {
+    titulo: 'Responde lo que necesitas saber',
+    texto: 'Las preguntas las eliges tú: fecha del evento, entrega, invitados.',
+    img: datos,
+    alt: 'El paso de datos del pedido: nombre, teléfono, tipo de entrega, fecha del evento e invitados.',
+  },
+  {
+    titulo: 'Te llega cotizado a WhatsApp',
+    texto: 'Con productos, cantidades, total y sus respuestas.',
+    img: null,
+    alt: '',
+  },
+];
+---
+
+<div class="tn-flujo" data-flujo data-tn-escena data-movimiento-propio>
+  <ol class="tn-flujo__pasos" role="list">
+    {
+      PASOS.map((p, i) => (
+        <li>
+          <button type="button" class="tn-flujo__paso" aria-pressed={i === 0 ? 'true' : 'false'} data-paso={i}>
+            <span class="tn-flujo__barra" aria-hidden="true"><i></i></span>
+            <b>{p.titulo}</b>
+            <span>{p.texto}</span>
+          </button>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="tn-flujo__lado">
+    <div class="tn-tel tn-flujo__tel">
+      <div class="tn-tel__pantalla">
+        {
+          PASOS.map((p, i) =>
+            p.img ? (
+              <div class:list={['tn-flujo__vista', { 'es-activa': i === 0 }]} data-vista={i}>
+                <Picture
+                  src={p.img}
+                  widths={[300, 450, 600]}
+                  sizes="(max-width: 40rem) 62vw, 17rem"
+                  formats={['avif', 'webp']}
+      fallbackFormat="webp"
+                  alt={p.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            ) : (
+              <div class="tn-flujo__vista tn-chat" data-vista={i} role="img"
+                aria-label={`Mensaje de ${M.cliente} en WhatsApp: cotización con ${M.productos.length} productos y total ${M.total}.`}>
+                <div class="tn-chat__cabeza" aria-hidden="true">
+                  <Icono nombre="anterior" />
+                  <span class="tn-chat__avatar">{M.iniciales}</span>
+                  <span class="tn-chat__quien">
+                    <b>{M.cliente}</b>
+                    <small>en línea</small>
+                  </span>
+                </div>
+                <div class="tn-chat__hilo" aria-hidden="true">
+                  <span class="tn-chat__dia">Hoy</span>
+                  <span class="tn-chat__escribe"><i></i><i></i><i></i></span>
+                  <div class="tn-chat__globo">
+                    <p class="tn-chat__l"><b>COTIZACIÓN DE PRODUCTOS</b></p>
+                    <p class="tn-chat__l"><b>Cliente:</b> {M.cliente}</p>
+                    {M.respuestas.map(([k, v]) => <p class="tn-chat__l"><b>{k}:</b> {v}</p>)}
+                    <p class="tn-chat__l tn-chat__regla">PRODUCTOS</p>
+                    {M.productos.map((x) => (
+                      <p class="tn-chat__l"><b>{x.nombre}</b> · {x.cantidad} × {x.unitario} = {x.subtotal}</p>
+                    ))}
+                    <p class="tn-chat__l tn-chat__total"><b>TOTAL ESTIMADO: {M.total}</b></p>
+                    <p class="tn-chat__l tn-chat__pie"><i>Enviado desde catálogo web</i><span>{M.hora}</span></p>
+                  </div>
+                </div>
+                <div class="tn-chat__pie-barra" aria-hidden="true"><span>Escribe un mensaje</span></div>
+              </div>
+            ),
+          )
+        }
+      </div>
+    </div>
+    <p class="tn-flujo__rotulo">Pantallas reales de la tienda de Bella Vista Eventos. El mensaje es el formato que arma la tienda.</p>
+  </div>
+</div>

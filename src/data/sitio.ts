@@ -40,7 +40,7 @@ export const MENSAJES = {
   portalAhorro: 'Hola Data Studio, quiero ver el Portal BI con mis propios tableros de Power BI.',
   portalImplementacion: 'Hola Data Studio, quiero contratar la implementación del Portal BI en mi empresa.',
   social: 'Hola Data Studio, quiero contratar Social Metrics BI para mi empresa.',
-  ecommerce: 'Hola Data Studio, quiero comprar el código de la tienda e-commerce y la guía de implementación.',
+  ecommerce: 'Hola Data Studio, quiero mi tienda e-commerce (código + implementación, US$ 70).',
   consultoria: 'Hola Data Studio, quiero agendar un diagnóstico de datos para mi empresa.',
 } as const;
 
@@ -73,6 +73,13 @@ export const PRECIO_PREMIUM_USUARIO_USD = 24;
  * No usarlos en una página pública.
  */
 export const PRECIOS_PORTAL_USD = { codigo: 400, suscripcionMensual: 59 } as const;
+
+/**
+ * Los precios de la Tienda e-commerce, confirmados por el dueño el 30/11/2026 PARA PUBLICARSE
+ * (a diferencia del Portal BI): US$ 70 el código + la implementación, pago único; el servidor en
+ * Render (US$ 7 al mes) lo paga el cliente directo a Render y queda a su nombre. Ver docs/contenido.md.
+ */
+export const PRECIOS_TIENDA_USD = { codigoEImplementacion: 70, servidorMensual: 7 } as const;
 
 /**
  * Las cuatro soluciones, en el orden de las cuatro barras del logo.
@@ -117,8 +124,8 @@ export const SOLUCIONES = [
     href: '/tienda-ecommerce/',
     nombre: 'Tienda e‑commerce',
     corto: 'E‑commerce',
-    resumen: 'Tu tienda con código propio, sin mensualidades.',
-    menu: 'Tu tienda online con código propio: pagas una vez y es tuya.',
+    resumen: 'Tu tienda online y tus pedidos en orden. Pagas una vez y es tuya.',
+    menu: 'Tienda online con pedidos por WhatsApp, agenda e inventario. Pagas una vez.',
     icono: 'tienda',
     altura: 'b60',
   },

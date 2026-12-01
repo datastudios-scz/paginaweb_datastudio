@@ -2,6 +2,46 @@
 
 Cada entrada: **síntoma → causa → solución → cómo evitarlo**.
 
+## La página de la tienda (01/12/2026)
+
+### Una grilla ensanchaba la página en el celular
+- **Síntoma**: el QA marcaba desborde horizontal de 320 a 414 px en `/tienda-ecommerce/`.
+- **Causa**: un hijo de grilla no se achica por debajo de su contenido (`min-width: auto`). Las
+  pestañas de rubros, una fila que se desplazaba, empujaban la columna.
+- **Solución**: columnas con `minmax(0, 1fr)`, `min-width: 0` en los hijos, y las pestañas en
+  una grilla de 2 × 2 en el celular.
+- **Cómo evitarlo**: en una grilla con contenido ancho (filas que se desplazan, capturas), usar
+  `minmax(0, 1fr)`, nunca `1fr` a secas.
+
+### `<Picture>` agrega un PNG pesado de respaldo
+- **Síntoma**: el build generaba PNG de cientos de KB junto a las capturas en AVIF y WebP.
+- **Causa**: con `formats`, Astro agrega un `<img>` de respaldo en el formato del original, o PNG.
+- **Solución**: `fallbackFormat="webp"` en cada `<Picture>`.
+
+### `:global()` solo existe dentro de un componente
+- **Síntoma**: una regla de `tienda.css` no se aplicaba.
+- **Causa**: `:global()` es sintaxis de los estilos de Astro. En un `.css` importado es un selector
+  inválido y el navegador descarta la regla entera.
+- **Solución**: selectores normales en los `.css`; `:global()` solo dentro de `<style>`.
+
+### «incluido» quedaba solo en otra línea
+- **Síntoma**: con un título largo, «incluido» bajaba solo a la línea siguiente.
+- **Causa**: el renglón era un flex con `flex-wrap`.
+- **Solución**: una grilla `auto minmax(0, max-content) minmax(0, 1fr) auto`. El título crece hasta
+  su ancho, los puntos guía toman el resto y, si no entra, el título se parte en su columna.
+
+### Un paso más corto bajaba su título
+- **Síntoma**: en los pasos de la implementación, un título quedaba más arriba que los otros.
+- **Causa**: cada paso es una grilla estirada a la altura del más alto. Sin `align-content`, la
+  altura sobrante se reparte entre sus filas.
+- **Solución**: `align-content: start` en cada paso.
+
+### Medir con `content-visibility: auto` da posiciones falsas
+- **Síntoma**: los recortes de los ítems de más abajo salían corridos.
+- **Causa**: fuera de la vista, esas secciones miden su tamaño de reserva (`contain-intrinsic-size`),
+  no el real.
+- **Solución**: medir con la ventana del alto de la página entera, como la captura completa.
+
 ## El anuncio «3 cosas» (02/11/2026)
 
 ### Un chat que sube un turno entero de golpe parece reiniciarse

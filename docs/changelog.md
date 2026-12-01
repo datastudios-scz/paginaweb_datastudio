@@ -1,5 +1,23 @@
 # Bitácora de cambios
 
+## 01/12/2026 · La tienda e-commerce, contada como una cotización
+
+- **Lo pidió el dueño:** más neuromarketing, ejemplos de varios rubros en movimiento, todas las
+  bondades y el camino de compra claro: código + implementación por US$ 70, con el servidor de Render
+  (US$ 7 al mes) a nombre del cliente.
+- **`/tienda-ecommerce/` nueva (ADR-024):**
+  - el héroe muestra la tienda real en un celular, con la cotización que se imprime encima;
+  - siguen los 10 ítems incluidos, cada uno con su demostración: rubros (eventos real; autopartes,
+    moda y belleza de ejemplo), el pedido hasta el mensaje de WhatsApp y las pantallas del panel;
+  - cierran el total, las preguntas y la llamada final.
+- **El inicio:** la vitrina de la tienda muestra la tienda real en un celular. Se borró
+  `Catalogo.astro`, la maqueta de la cafetería.
+- **Datos:** `PRECIOS_TIENDA_USD` y un mensaje de WhatsApp nuevo en `sitio.ts`. El contenido de la
+  página vive en `src/data/tienda.ts`.
+- **`Base.astro`** acepta `contrato`: el comentario con la tesis de diseño de la página.
+- **Imagen para compartir:** «Vende por WhatsApp como una tienda grande. US$ 70, pago único.»
+- **QA** sin problemas en 6 anchos, y el detector de diseño sin hallazgos.
+
 ## 09/11/2026 · Propuesta a Ribentek: la licencia de Power BI también la paga el cliente
 
 - **Lo pidió el dueño:** en la página 16 («US$ 60 al mes, por cliente») faltaba decir que la licencia

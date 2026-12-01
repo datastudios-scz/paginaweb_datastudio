@@ -1,0 +1,117 @@
+---
+/**
+ * LA MISMA TIENDA, OTRO NEGOCIO. Cuatro tiendas hechas con la misma aplicación: una real
+ * (Bella Vista Eventos, su catálogo de verdad) y tres diseños de ejemplo, rotulados así.
+ * Las cuatro son capturas de la tienda funcionando, con su configuración y su catálogo;
+ * los productos de los ejemplos son ilustraciones propias (ADR-024).
+ * Pestañas accesibles: flechas para moverse, rotación sola con pausa (tienda.ts).
+ */
+import Telefono from './Telefono.astro';
+import Navegador from './Navegador.astro';
+import Icono from '../Icono.astro';
+import { RUBROS } from '../../data/tienda';
+
+import eventosMovil from '../../assets/tienda/rubro-eventos-movil.webp';
+import eventosBarra from '../../assets/tienda/rubro-eventos-barra.webp';
+import eventosEscritorio from '../../assets/tienda/rubro-eventos-escritorio.webp';
+import autopartesMovil from '../../assets/tienda/rubro-autopartes-movil.webp';
+import autopartesBarra from '../../assets/tienda/rubro-autopartes-barra.webp';
+import autopartesEscritorio from '../../assets/tienda/rubro-autopartes-escritorio.webp';
+import modaMovil from '../../assets/tienda/rubro-moda-movil.webp';
+import modaBarra from '../../assets/tienda/rubro-moda-barra.webp';
+import modaEscritorio from '../../assets/tienda/rubro-moda-escritorio.webp';
+import bellezaMovil from '../../assets/tienda/rubro-belleza-movil.webp';
+import bellezaBarra from '../../assets/tienda/rubro-belleza-barra.webp';
+import bellezaEscritorio from '../../assets/tienda/rubro-belleza-escritorio.webp';
+
+const CAPTURAS = {
+  eventos: { movil: eventosMovil, barra: eventosBarra, escritorio: eventosEscritorio },
+  autopartes: { movil: autopartesMovil, barra: autopartesBarra, escritorio: autopartesEscritorio },
+  moda: { movil: modaMovil, barra: modaBarra, escritorio: modaEscritorio },
+  belleza: { movil: bellezaMovil, barra: bellezaBarra, escritorio: bellezaEscritorio },
+} as const;
+---
+
+<div class="tn-rubros" data-rubros data-tn-escena data-movimiento-propio>
+  <div class="tn-rubros__cabeza">
+    <div class="tn-rubros__tabs" role="tablist" aria-label="Elige un rubro">
+      {
+        RUBROS.map((r, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tn-tab-${r.id}`}
+            aria-controls={`tn-panel-${r.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            class="tn-rubros__tab"
+            data-rubro={r.id}
+            data-nombre={r.nombre.toLowerCase()}
+          >
+            <span class="tn-rubros__tab-nombre">{r.nombre}</span>
+            <span class="tn-rubros__tab-tipo">{r.real ? 'Tienda real' : 'Ejemplo'}</span>
+            <span class="tn-rubros__progreso" aria-hidden="true"><i></i></span>
+          </button>
+        ))
+      }
+    </div>
+    <button type="button" class="tn-pausa" data-tn-pausa aria-pressed="false">
+      <Icono nombre="pausa" class="tn-pausa__ico tn-pausa__ico--pausa" />
+      <Icono nombre="reproducir" class="tn-pausa__ico tn-pausa__ico--seguir" />
+      <span>Pausar movimiento</span>
+    </button>
+  </div>
+
+  <div class="tn-rubros__paneles">
+    {
+      RUBROS.map((r, i) => {
+        const c = CAPTURAS[r.id];
+        return (
+          <div
+            role="tabpanel"
+            id={`tn-panel-${r.id}`}
+            aria-labelledby={`tn-tab-${r.id}`}
+            class:list={['tn-rubros__panel', { 'es-activo': i === 0 }]}
+            data-panel={r.id}
+            inert={i === 0 ? undefined : true}
+          >
+            <div class="tn-rubros__escena">
+              <Navegador
+                captura={c.escritorio}
+                alt={`La tienda ${r.tienda} en una computadora: portada, categorías y productos.`}
+                url={r.real ? 'bellavista · tienda en uso' : `${r.tienda.toLowerCase()} · ejemplo`}
+                desliza
+                clase="tn-rubros__nav"
+                tamanos="(max-width: 48rem) 88vw, 40rem"
+              />
+              <Telefono
+                largo={c.movil}
+                barra={c.barra}
+                alt={`La misma tienda en un celular.`}
+                clase="tn-rubros__tel"
+                tamanos="(max-width: 48rem) 34vw, 13rem"
+              />
+            </div>
+            <div class="tn-rubros__texto">
+              <p class="tn-rubros__marca">
+                <b>{r.tienda}</b>
+                <span class:list={['tn-sello', { 'tn-sello--real': r.real }]}>
+                  {r.real ? 'Tienda real' : 'Diseño de ejemplo'}
+                </span>
+              </p>
+              <p class="tn-rubros__frase">{r.frase}</p>
+              <ul class="tn-rubros__puntos" role="list">
+                {r.puntos.map((p) => (
+                  <li>
+                    <Icono nombre="check" />
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
+</div>

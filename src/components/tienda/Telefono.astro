@@ -1,0 +1,64 @@
+---
+/**
+ * Un teléfono con la tienda REAL adentro: la captura larga de la portada se desplaza sola
+ * (baja despacio y vuelve) y la barra de navegación queda fija abajo, como en el celular.
+ * Quieta con movimiento reducido, fuera de la vista o con la pausa de la página (tienda.css).
+ * Las capturas son de la aplicación funcionando; ver docs/contenido.md.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  largo: ImageMetadata;
+  barra?: ImageMetadata;
+  alt: string;
+  carga?: 'eager' | 'lazy';
+  prioridad?: boolean;
+  desliza?: boolean;
+  clase?: string;
+  tamanos?: string;
+}
+
+const {
+  largo,
+  barra,
+  alt,
+  carga = 'lazy',
+  prioridad = false,
+  desliza = true,
+  clase,
+  tamanos = '(max-width: 40rem) 62vw, 18rem',
+} = Astro.props;
+---
+
+<figure class:list={['tn-tel', clase, { 'tn-tel--desliza': desliza }]}>
+  <div class="tn-tel__pantalla">
+    <Picture
+      src={largo}
+      widths={[300, 450, 600]}
+      sizes={tamanos}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      alt={alt}
+      loading={carga}
+      decoding="async"
+      fetchpriority={prioridad ? 'high' : 'auto'}
+      class="tn-tel__captura"
+    />
+    {
+      barra && (
+        <Picture
+          src={barra}
+          widths={[300, 600]}
+          sizes={tamanos}
+          formats={['avif', 'webp']}
+      fallbackFormat="webp"
+          alt=""
+          loading={carga}
+          decoding="async"
+          class="tn-tel__barra"
+        />
+      )
+    }
+  </div>
+</figure>

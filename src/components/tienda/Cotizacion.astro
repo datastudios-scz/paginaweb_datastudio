@@ -1,0 +1,32 @@
+---
+/**
+ * La cotización del héroe: lo que la tienda le manda a un negocio por WhatsApp, pero esta vez
+ * es la nuestra para el visitante. Se imprime renglón por renglón y cierra con el total.
+ * Los renglones son los ítems de la página (src/data/tienda.ts); el precio, de sitio.ts.
+ */
+import { ITEMS } from '../../data/tienda';
+import { PRECIOS_TIENDA_USD as P } from '../../data/sitio';
+---
+
+<div class="tn-cot" data-movimiento-propio>
+  <p class="tn-cot__titulo">Cotización</p>
+  <p class="tn-cot__para"><span>Para:</span> tu negocio</p>
+  <ul class="tn-cot__lineas" role="list">
+    {
+      ITEMS.map((it) => (
+        <li class="tn-cot__linea">
+          <span class="tn-cot__cant dato">1×</span>
+          <span class="tn-cot__nombre">{it.corto}</span>
+          <span class="tn-cot__incl">incluido</span>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="tn-cot__total">
+    <span>Total</span>
+    <b class="dato">US$&nbsp;{P.codigoEImplementacion}</b>
+  </p>
+  <p class="tn-cot__nota">
+    Pago único. Servidor: US$&nbsp;{P.servidorMensual} al mes, en tu cuenta.
+  </p>
+</div>

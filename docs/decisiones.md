@@ -2,6 +2,33 @@
 
 Formato: contexto → decisión → consecuencias. Las decisiones nuevas van arriba.
 
+## ADR-024 · La página de la tienda es una cotización: capturas reales, rubros de ejemplo y el precio a la vista (01/12/2026)
+
+- **Contexto.** El dueño pidió rehacer `/tienda-ecommerce/` con alto neuromarketing, ejemplos de
+  varios rubros en movimiento y todas las bondades del producto: la tienda, los pedidos por WhatsApp,
+  el inventario y el resto del panel. También pidió dejar claro cómo se consigue: código +
+  implementación por US$ 70; el cliente se queda con todo y paga su servidor en Render (US$ 7 al mes).
+- **La decisión.** La página es la cotización que la tienda le manda a un negocio por WhatsApp.
+  - **Cada uno de los 10 ítems incluidos es un renglón** con su demostración: «1×», el título,
+    «incluido». El total cierra: comisión US$ 0, mensualidad US$ 0, total US$ 70. Se descartó la
+    página SaaS con grilla de funciones y tabla de planes.
+  - **Capturas reales en marcos de celular y navegador** que se desplazan solos. En el héroe, la
+    cotización se imprime renglón por renglón. Todo se detiene con el botón de pausa, fuera de la
+    vista y con movimiento reducido.
+  - **Bella Vista Eventos es la tienda real**, a pedido del dueño. Autopartes, moda y belleza son
+    tiendas de ejemplo de la misma aplicación, rotuladas, con ilustraciones propias.
+  - **El panel se capturó con pedidos y visitas simulados en el navegador.** No se escribió nada en
+    la hoja de un cliente.
+  - **El precio se publica**, como excepción consciente a «sin precios en el sitio» (igual que
+    ADR-023). Vive en `PRECIOS_TIENDA_USD` y la página lo lee de ahí.
+  - **El mensaje de WhatsApp nombra el rubro** que la persona eligió, solo si lo eligió ella.
+- **Consecuencias.**
+  - Si la aplicación cambia de aspecto, las capturas envejecen. Se rehacen con la tienda corriendo en
+    local y datos simulados; los guiones de captura no viven en este repo.
+  - Cambiar el precio es tocar `PRECIOS_TIENDA_USD`, `MENSAJES.ecommerce` y la imagen para
+    compartir (`scripts/generar-recursos.mjs` + `npm run recursos`).
+  - El inicio ya no usa la maqueta de la cafetería: su vitrina muestra la tienda real en un celular.
+
 ## ADR-023 · Lo que sabe el agente de WhatsApp vive en una página oculta: `/agente/portal-bi/` (08/11/2026)
 
 - **Contexto.** WhatsApp Business permite un agente de IA de Meta que contesta solo. Aprende de

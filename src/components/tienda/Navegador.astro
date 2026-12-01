@@ -1,0 +1,49 @@
+---
+/**
+ * Una ventana de navegador con una captura real: la tienda en escritorio (larga, se desplaza
+ * sola) o una pantalla del panel (fija). La barra de la ventana es decorativa.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  captura: ImageMetadata;
+  alt: string;
+  /** Texto de la barra de direcciones (decorativo). */
+  url?: string;
+  carga?: 'eager' | 'lazy';
+  desliza?: boolean;
+  clase?: string;
+  tamanos?: string;
+}
+
+const {
+  captura,
+  alt,
+  url,
+  carga = 'lazy',
+  desliza = false,
+  clase,
+  tamanos = '(max-width: 48rem) 92vw, 44rem',
+} = Astro.props;
+---
+
+<figure class:list={['tn-nav', clase, { 'tn-nav--desliza': desliza }]}>
+  <div class="tn-nav__barra" aria-hidden="true">
+    <i></i><i></i><i></i>
+    {url && <span class="tn-nav__url">{url}</span>}
+  </div>
+  <div class="tn-nav__pantalla">
+    <Picture
+      src={captura}
+      widths={[600, 900, 1200, 1600].filter((w) => w <= captura.width)}
+      sizes={tamanos}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      alt={alt}
+      loading={carga}
+      decoding="async"
+      class="tn-nav__captura"
+    />
+  </div>
+</figure>
