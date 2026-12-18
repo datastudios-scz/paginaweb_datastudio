@@ -10,9 +10,12 @@ Formato: contexto → decisión → consecuencias. Las decisiones nuevas van arr
   contradiría y podría tumbar las verificaciones de Google, TikTok y Meta.
 - **La decisión.** Dos páginas estáticas nuevas, con la misma plantilla que `/privacidad`:
   - `/privacidad-contenidos/`: la política de la app y de las páginas de contenido;
-  - `/eliminar-datos/`: las instrucciones de eliminación de datos que Meta pide a cada app.
-  Las dos están en español, con un resumen en inglés para la revisión de Meta. `/privacidad` no se toca.
-- **Consecuencias.** Las dos rutas se suman a la verificación de rutas críticas del workflow, a la tabla de cumplimiento de
+  - `/eliminar-datos/`: las instrucciones de eliminación de datos que Meta pide a cada app;
+  - `/condiciones-contenidos/`: las condiciones de uso. `/terminos` también dice "solo lectura", así que tampoco sirve para
+    esta app. Suma el aviso de que no es asesoría financiera, legal, médica ni psicológica, la propiedad intelectual y las
+    normas para comentar.
+  Las tres están en español, con un resumen en inglés para la revisión de Meta. `/privacidad` y `/terminos` no se tocan.
+- **Consecuencias.** Las tres rutas se suman a la verificación de rutas críticas del workflow, a la tabla de cumplimiento de
   [seguridad.md](seguridad.md) y a `CLAUDE.md`. No van en el menú: las usa Meta, se enlazan entre sí y enlazan a `/privacidad`.
 
 ## ADR-024 · La página de la tienda es una cotización: capturas reales, rubros de ejemplo y el precio a la vista (01/12/2026)

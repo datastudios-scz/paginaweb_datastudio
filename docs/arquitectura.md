@@ -101,7 +101,7 @@
 | `/tienda-ecommerce/` | `src/pages/tienda-ecommerce.astro` | Código de tienda online + guía, pago único, pedidos por WhatsApp |
 | `/consultoria/` | `src/pages/consultoria.astro` | Consultoría de datos: planillas → reporte, recorrido de los datos, qué resolvemos, proceso y preguntas |
 | `/404.html` | `src/pages/404.astro` | Página de error con enlaces a las soluciones (GitHub Pages la sirve sola) |
-| `/privacidad/`, `/terminos/`, `/oauth/tiktok/`, `/privacidad-contenidos/`, `/eliminar-datos/` | `public/…` | HTML estático preservado byte a byte. **No reemplazar por páginas Astro sin revisar [seguridad.md](seguridad.md).** |
+| `/privacidad/`, `/terminos/`, `/oauth/tiktok/`, `/privacidad-contenidos/`, `/eliminar-datos/`, `/condiciones-contenidos/` | `public/…` | HTML estático preservado byte a byte. **No reemplazar por páginas Astro sin revisar [seguridad.md](seguridad.md).** |
 
 ## Rutas críticas (no romper)
 

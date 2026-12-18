@@ -64,6 +64,7 @@ Las apps de integración de Data Studio están verificadas con estas URLs, que *
 | `https://datastudio.es/terminos` | `public/terminos/index.html` | Condiciones del Servicio |
 | `https://datastudio.es/privacidad-contenidos/` | `public/privacidad-contenidos/index.html` | Política de Privacidad de las páginas de contenido y de la app de Meta «Data Studio Publicador», que sí publica, pero solo en páginas propias (ADR-025) |
 | `https://datastudio.es/eliminar-datos/` | `public/eliminar-datos/index.html` | Instrucciones de eliminación de datos (Meta pide esta URL a cada app) |
+| `https://datastudio.es/condiciones-contenidos/` | `public/condiciones-contenidos/index.html` | Condiciones de uso de las páginas de contenido y de «Data Studio Publicador»: aviso de que no es asesoría, propiedad intelectual y normas para comentar (ADR-025) |
 | `https://datastudio.es/oauth/tiktok` | `public/oauth/tiktok/index.html` | Redirect URI de OAuth de TikTok |
 | `https://datastudio.es/google5af846498ca551c6.html` | `public/…` | Verificación del dominio en Search Console |
 
