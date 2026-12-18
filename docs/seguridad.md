@@ -62,6 +62,8 @@ Las apps de integración de Data Studio están verificadas con estas URLs, que *
 | `https://datastudio.es/` | `src/pages/index.astro` | Página de inicio de la app: debe describir la funcionalidad y enlazar la Política de Privacidad (vitrina de Social Metrics BI en `src/components/inicio/Vitrinas.astro` + pie) |
 | `https://datastudio.es/privacidad` | `public/privacidad/index.html` | Política de Privacidad (requisitos de YouTube API Services incluidos) |
 | `https://datastudio.es/terminos` | `public/terminos/index.html` | Condiciones del Servicio |
+| `https://datastudio.es/privacidad-contenidos/` | `public/privacidad-contenidos/index.html` | Política de Privacidad de las páginas de contenido y de la app de Meta «Data Studio Publicador», que sí publica, pero solo en páginas propias (ADR-025) |
+| `https://datastudio.es/eliminar-datos/` | `public/eliminar-datos/index.html` | Instrucciones de eliminación de datos (Meta pide esta URL a cada app) |
 | `https://datastudio.es/oauth/tiktok` | `public/oauth/tiktok/index.html` | Redirect URI de OAuth de TikTok |
 | `https://datastudio.es/google5af846498ca551c6.html` | `public/…` | Verificación del dominio en Search Console |
 

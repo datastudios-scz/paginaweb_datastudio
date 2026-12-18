@@ -11,6 +11,7 @@ Astro 7 estático, publicado en GitHub Pages desde `main` con GitHub Actions. Es
 ## No romper nunca
 
 - `public/privacidad/`, `public/terminos/`, `public/oauth/tiktok/`, `public/google5af846498ca551c6.html`, `public/CNAME`: registrados en Google/YouTube, TikTok y Meta. Cambiarlos puede tumbar verificaciones de apps.
+- `public/privacidad-contenidos/` y `public/eliminar-datos/`: registradas en Meta para la app «Data Studio Publicador» de las páginas de contenido (ADR-025). `/privacidad` describe integraciones de solo lectura: no mezclar ahí la publicación.
 - El home debe seguir describiendo las integraciones con redes sociales y enlazando la Política de Privacidad.
 
 ## Convenciones

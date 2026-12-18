@@ -1,5 +1,17 @@
 # Bitácora de cambios
 
+## 18/12/2026 · Políticas para la app que publica en las páginas de contenido
+
+- **Lo pidió el dueño:** la política de privacidad para la app de Meta «Data Studio Publicador», que publica en las páginas
+  de contenido propias (Mente Estoica y las que vienen).
+- **Páginas nuevas (ADR-025):** `/privacidad-contenidos/` y `/eliminar-datos/`. Son HTML estático con la misma plantilla que
+  `/privacidad`, en español y con un resumen en inglés.
+- **`/privacidad`, sin cambios:** sigue describiendo las integraciones de solo lectura para clientes.
+- **Rutas críticas:** las dos nuevas se agregaron a la verificación del workflow, a [seguridad.md](seguridad.md),
+  [arquitectura.md](arquitectura.md) y `CLAUDE.md`.
+- **Skills:** las skills del proyecto (copywriting, seo…) no están instaladas en esta laptop. Se siguieron la plantilla legal
+  existente y las reglas de la documentación.
+
 ## 01/12/2026 · La tienda e-commerce, contada como una cotización
 
 - **Lo pidió el dueño:** más neuromarketing, ejemplos de varios rubros en movimiento, todas las

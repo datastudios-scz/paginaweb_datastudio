@@ -2,6 +2,19 @@
 
 Formato: contexto → decisión → consecuencias. Las decisiones nuevas van arriba.
 
+## ADR-025 · Política aparte para la app que publica en las páginas de contenido (18/12/2026)
+
+- **Contexto.** DataStudio abre una red de páginas de contenido propias (Mente Estoica y las que vienen) y una app de Meta,
+  «Data Studio Publicador», que publica, lee estadísticas y responde comentarios en esas páginas. La Política de Privacidad
+  registrada (`/privacidad`) describe las integraciones para clientes como de **solo lectura**. Sumarle la publicación la
+  contradiría y podría tumbar las verificaciones de Google, TikTok y Meta.
+- **La decisión.** Dos páginas estáticas nuevas, con la misma plantilla que `/privacidad`:
+  - `/privacidad-contenidos/`: la política de la app y de las páginas de contenido;
+  - `/eliminar-datos/`: las instrucciones de eliminación de datos que Meta pide a cada app.
+  Las dos están en español, con un resumen en inglés para la revisión de Meta. `/privacidad` no se toca.
+- **Consecuencias.** Las dos rutas se suman a la verificación de rutas críticas del workflow, a la tabla de cumplimiento de
+  [seguridad.md](seguridad.md) y a `CLAUDE.md`. No van en el menú: las usa Meta, se enlazan entre sí y enlazan a `/privacidad`.
+
 ## ADR-024 · La página de la tienda es una cotización: capturas reales, rubros de ejemplo y el precio a la vista (01/12/2026)
 
 - **Contexto.** El dueño pidió rehacer `/tienda-ecommerce/` con alto neuromarketing, ejemplos de
